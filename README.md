@@ -1,5 +1,11 @@
 # EX-NO-12-ELGAMAL-ALGORITHM
 
+## NAME: ANGELIN GRACY R
+
+## REG NO: 212225240009
+
+## DATE: 2/12/26
+
 ## AIM:
 To Implement ELGAMAL ALGORITHM
 
@@ -24,56 +30,62 @@ To Implement ELGAMAL ALGORITHM
 6. Security: The security of the ElGamal algorithm relies on the difficulty of solving the discrete logarithm problem in a large prime field, making it secure for encryption.
 
 ## Program:
-```
-#include <stdio.h> 
-long long int mod_exp(long long int base, long long int exp, long long int mod) { 
-    long long int result = 1; 
-    while (exp > 0) { 
-        // If exp is odd, multiply base with result 
-        if (exp % 2 == 1) 
-            result = (result * base) % mod; 
- 
-        // Now exp must be even, so divide by 2 and square the base 
-        exp = exp >> 1; // equivalent to exp = exp / 2 
-        base = (base * base) % mod; 
-    } 
-    return result; 
-} 
- 
-int main() { 
-    long long int P, G, a, b, x, y, ka, kb; 
- 
-    printf("Enter the value of P: "); 
-    scanf("%lld", &P);  
-    printf("The value of P: %lld\n", P); 
- 
-    printf("Enter the value of G (Primitive root of P): "); 
-    scanf("%lld", &G);  
-    printf("The value of G: %lld\n\n", G); 
- 
-    printf("Enter the private key for Alice (a): "); 
-    scanf("%lld", &a); 
-    x = mod_exp(G, a, P);  
- 
- 
-    printf("Enter the private key for Bob (b): "); 
-    scanf("%lld", &b); 
-    y = mod_exp(G, b, P); 
- 
- 
-    ka = mod_exp(y, a, P); // Alice computes the shared key ka = y^a % P 
-    kb = mod_exp(x, b, P); // Bob computes the shared key kb = x^b % P 
- 
-printf("\nShared secret key for Alice : %lld\n", ka); 
-printf("Shared secret key for Bob : %lld\n", kb); 
-return 0; 
+#include <stdio.h>
+#include <math.h>
+
+// Function to compute modular exponentiation (base^exp % mod)
+long long int modExp(long long int base, long long int exp, long long int mod) {
+  long long int result = 1;
+  while (exp > 0) {
+      if (exp % 2 == 1) {
+          result = (result * base) % mod;
+      }
+      base = (base * base) % mod;
+      exp = exp / 2;
+  }
+  return result;
 }
 
-`````
+int main() {
+  long long int p, g, privateKeyA, publicKeyA;
+  long long int k, message, c1, c2, decryptedMessage;
+
+  // Step 1: Input a large prime number (p) and a generator (g)
+  printf("Enter a large prime number (p): ");
+  scanf("%lld", &p);
+  printf("Enter a generator (g): ");
+  scanf("%lld", &g);
+
+  // Step 2: Alice inputs her private key
+  printf("Enter Alice's private key: ");
+  scanf("%lld", &privateKeyA);
+
+  // Step 3: Compute Alice's public key (publicKey = g^privateKeyA mod p)
+  publicKeyA = modExp(g, privateKeyA, p);
+  printf("Alice's public key: %lld\n", publicKeyA);
+
+  // Step 4: Bob inputs the message to be encrypted and selects a random k
+  printf("Enter the message to encrypt (as a number): ");
+  scanf("%lld", &message);
+  printf("Enter a random number k: ");
+  scanf("%lld", &k);
+
+  // Step 5: Bob computes ciphertext (c1 = g^k mod p, c2 = (message * publicKeyA^k) mod p)
+  c1 = modExp(g, k, p);
+  c2 = (message * modExp(publicKeyA, k, p)) % p;
+  printf("Encrypted message (c1, c2): (%lld, %lld)\n", c1, c2);
+
+  // Step 6: Alice decrypts the message (decryptedMessage = (c2 * c1^(p-1-privateKeyA)) mod p)
+  decryptedMessage = (c2 * modExp(c1, p - 1 - privateKeyA, p)) % p;
+  printf("Decrypted message: %lld\n", decryptedMessage);
+
+  return 0;
+}
 
 ## Output:
-<img width="567" height="382" alt="image" src="https://github.com/user-attachments/assets/d31cc8ab-64fd-4722-83a9-7eefaa8b48f9" />
 
+
+<img width="550" height="330" alt="image" src="https://github.com/user-attachments/assets/10260be1-59d3-4cbe-9a25-95a94127d7f5" />
 
 ## Result:
 The program is executed successfully.
